@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Calculator - Academic Performance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="app-window">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.1"/>
+                        <path d="M12 20L18 26L28 14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>CGPA Calculator</h1>
+                    <p>Professional Grade Tracker</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary" id="themeToggle">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.657 15.657L14.243 14.243M5.757 5.757L4.343 4.343M15.657 4.343L14.243 5.757M5.757 14.243L4.343 15.657" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="btn-secondary" id="infoBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M10 14V10M10 6H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="scrollable-content">
+        <!-- Stats Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Current CGPA</div>
+                    <div class="stat-value" id="currentCGPA">0.00</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-purple">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 12H16M12 8V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Credits</div>
+                    <div class="stat-value" id="totalCredits">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-green">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 3H21V21H3V3Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M3 9H21M9 3V21" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Semesters</div>
+                    <div class="stat-value" id="semesterCount">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-orange">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Performance</div>
+                    <div class="stat-value" id="performance">--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- Semesters Panel -->
+            <div class="panel semesters-panel">
+                <div class="panel-header">
+                    <h2>Academic History</h2>
+                    <button class="btn-primary" id="addSemesterBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Add Semester
+                    </button>
+                </div>
+                <div class="semesters-container" id="semestersContainer">
+                    <div class="empty-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 4V20M4 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <p>NO DATA FOUND</p>
+                        <small>START BY ADDING A SEMESTER</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions & Tools -->
+            <div class="panel tools-panel">
+                <div class="panel-header">
+                    <h2>Toolkit</h2>
+                </div>
+                <div class="tools-content">
+                    <!-- Grade Scale -->
+                    <div class="tool-section">
+                        <h3>Reference Scale</h3>
+                        <div class="grade-scale" id="gradeScale">
+                            <div class="grade-item">
+                                <span class="grade">A+</span>
+                                <span class="points">10.0</span>
+                            </div>
+                            <div class="grade-item">
+                                <span class="grade">A</span>
+                                <span class="points">9.0</span>
+                            </div>
+                            <div class="grade-item">
+                                <span class="grade">B+</span>
+                                <span class="points">8.0</span>
+                            </div>
+                            <div class="grade-item">
+                                <span class="grade">B</span>
+                                <span class="points">7.0</span>
+                            </div>
+                            <div class="grade-item">
+                                <span class="grade">C+</span>
+                                <span class="points">6.0</span>
+                            </div>
+                            <div class="grade-item">
+                                <span class="grade">C</span>
+                                <span class="points">5.0</span>
+                            </div>
+                            <div class="grade-item">
+                                <span class="grade">D</span>
+                                <span class="points">4.0</span>
+                            </div>
+                            <div class="grade-item">
+                                <span class="grade">F</span>
+                                <span class="points">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CGPA Predictor -->
+                    <div class="tool-section">
+                        <h3>Future Predictor</h3>
+                        <p class="tool-description">Predict required GPA for target CGPA</p>
+                        <div class="predictor-form">
+                            <div class="input-group">
+                                <label>Target CGPA</label>
+                                <input type="number" id="targetCGPA" step="0.01" min="0" max="10" placeholder="8.5">
+                            </div>
+                            <div class="input-group">
+                                <label>Upcoming Credits</label>
+                                <input type="number" id="upcomingCredits" step="1" min="0" placeholder="20">
+                            </div>
+                            <button class="btn-primary btn-block" id="predictBtn">Calculate Required GPA</button>
+                            <div class="prediction-result" id="predictionResult"></div>
+                        </div>
+                    </div>
+
+                    <!-- Export/Import -->
+                    <div class="tool-section">
+                        <h3>Data Control</h3>
+                        <div class="button-group">
+                            <button class="btn-secondary btn-block" id="exportBtn">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 14V4M10 14L6 10M10 14L14 10M4 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Export Data
+                            </button>
+                            <button class="btn-secondary btn-block" id="importBtn">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 4V14M10 4L6 8M10 4L14 8M4 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Import Data
+                            </button>
+                            <button class="btn-danger btn-block" id="clearBtn">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4 6H16M14 6V16C14 17.1046 13.1046 18 12 18H8C6.89543 18 6 17.1046 6 16V6M8 6V4C8 2.89543 8.89543 2 10 2C11.1046 2 12 2.89543 12 4V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Clear All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div> <!-- End scrollable-content -->
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="semesterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">NEW SEMESTER</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Semester Name</label>
+                    <input type="text" id="semesterName" placeholder="e.g., Fall 2024">
+                </div>
+                <div class="courses-list" id="coursesList">
+                    <!-- Courses will be added here -->
+                </div>
+                <button class="btn-secondary btn-block" id="addCourseBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Add Course
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelBtn">CANCEL</button>
+                <button class="btn-primary" id="saveSemesterBtn">SAVE CHANGES</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>SYSTEM INFO</h2>
+                <button class="modal-close" id="closeInfoModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Features</h3>
+                <ul class="feature-list">
+                    <li>Add multiple semesters with courses</li>
+                    <li>Automatic CGPA calculation based on credits</li>
+                    <li>CGPA predictor for target achievement</li>
+                    <li>Export/Import data (JSON format)</li>
+                    <li>Dark/Light theme support</li>
+                    <li>Local storage persistence</li>
+                    <li>Responsive design for all devices</li>
+                </ul>
+                <h3>How to Use</h3>
+                <ol class="usage-list">
+                    <li>Click "Add Semester" to create a new semester</li>
+                    <li>Add courses with their names, credits, and grades</li>
+                    <li>Your CGPA is calculated automatically</li>
+                    <li>Use the predictor to plan future semesters</li>
+                    <li>Export your data for backup</li>
+                </ol>
+                <div class="info-footer">
+                    <p>Made with ❤️ for students</p>
+                    <a href="https://github.com" target="_blank" class="github-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>
